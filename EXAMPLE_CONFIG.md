@@ -8,7 +8,7 @@ Due to security reasons, we don't really support http/2 protocol. http/1.1 works
 fine for the uses these images are intended for. 
 
 Discuss with us at grp-openshift-owner@helsinki.fi if you think you really need 
-to have http/1.1.
+to have http/2.
 
 ## User attributes
 
