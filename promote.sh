@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Expects you to be logged in into quay.io and have skopeo installed.
+# Expects you to be logged in into quay.io and have skopeo and jq installed.
 
 set -euo pipefail
 
@@ -9,15 +9,15 @@ function datetag_current_prod () {
 	TAGINDEX=$(skopeo list-tags docker://$1 | jq --arg datetag "$DATE"  '.Tags | index($datetag)')
 	if [[ " $TAGINDEX " == " null " ]]; then
 		skopeo copy "docker://$1:prod" "docker://$1:$DATE"
+		echo "Remember to set expiry for docker://$1:$DATE" # TODO: automate it with quay.io api!
 	fi
-    echo "Remember to set expiry for docker://$1:$DATE" # TODO: automate this with quay.io api!
 }
 
 function roll_tags () {
     echo "Gonna roll tags for $1"
     datetag_current_prod $1
-	skopeo copy "docker://$1:next" "docker://$1:test"
-	skopeo copy "docker://$1:next" "docker://$1:latest"
+    skopeo copy "docker://$1:next" "docker://$1:test"
+    skopeo copy "docker://$1:next" "docker://$1:latest"
     skopeo copy "docker://$1:prev-2" "docker://$1:prev-3"
     skopeo copy "docker://$1:prev" "docker://$1:prev-2"
     skopeo copy "docker://$1:prod" "docker://$1:prev"
@@ -45,14 +45,14 @@ function roll_tags_for () {
 	fi
 }
 
-if [[ " $1 " == " httpd " ]]; then
+if [[ $# == 0 ]]; then
+	# echo "rolling both"
+	roll_tags_for httpd
+	roll_tags_for shibd
+elif [[ " $1 " == " httpd " ]]; then
 	# echo "rolling httpd"
 	roll_tags_for httpd
 elif [[ " $1 " == " shibd " ]]; then
 	# echo "rolling shibd"
-	roll_tags_for shibd
-else
-	# echo "rolling both"
-	roll_tags_for httpd
 	roll_tags_for shibd
 fi

@@ -20,16 +20,16 @@ function push-next () {
 	cd -
 }
 
-if [[ " $1 " == " httpd " ]]; then
+if [[ $# == 0 ]]; then
+	build-next shibd
+	build-next httpd
+	push-next shibd
+	push-next httpd
+elif [[ " $1 " == " httpd " ]]; then
 	build-next httpd
 	push-next httpd
 elif [[ " $1 " == " shibd " ]]; then
 	build-next shibd
 	push-next shibd
-else
-	build-next shibd
-	build-next httpd
-	push-next shibd
-	push-next httpd
-fi
 
+fi
