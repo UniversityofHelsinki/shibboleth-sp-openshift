@@ -67,13 +67,16 @@ that has admin access to shibd-poc project.
     _a new tab in the same private/incognito window_ and navigate to 
     https://shibd-poc.it.helsinki.fi to see if it manages to login automatically
     as it should. Check the Uid, Email and HyGroupCN at this page, too.
-5. If all your tests in step 4 were success, you run the following scripts:
+5. If all your tests in step 4 were success, you run:
     ```bash
-    ./promote-to-test.sh
-    ./promote-to-prod.sh
+    ./promote.sh
     ```
-6. You should then check what the tags view for the images looks like in quay.io. 
-    You should now be done with updating the images. Congrats!
+6. You should then check what the tags view for the images looks like in quay.io.
+   
+   There should be a new date tag for both images. Give it an expiry date at least 
+   three months in future.
+
+7. You should now be done with updating the images. Congrats!
 
 ### TODO
 
